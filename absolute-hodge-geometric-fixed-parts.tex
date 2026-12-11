@@ -1,0 +1,223 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.02in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\et}{\mathrm{\acute et}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\bbV}{\mathbb V}
+\newcommand{\bbW}{\mathbb W}
+\title{Simultaneous absolute Hodge descent for\newline rank-one geometric fixed parts}
+\author{\texttt{admin@cosmosgeek.org}\\\texttt{b321014@iiit-bh.ac.in}}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a smooth projective family over a smooth geometrically connected base over $\Q$, we prove that a one-dimensional geometric fixed part of even cohomology (Tate normalized to weight zero) consists of absolute Hodge classes in the simultaneous de Rham and finite-adic sense. The result also holds for primitive cohomology and for images of relative algebraic idempotents, and for one-dimensional invariants of connected geometric monodromy. In arbitrary fixed-part dimension the determinant line has absolute generators, and a rank-one jump between two such fixed parts produces absolute classes by contraction. The proof obtains the fixed part as a quotient of the cohomology of a single smooth projective compactification over $\Q$. At good reduction the fixed part is recovered as the top-weight contribution to a dual-sheaf trace formula, which establishes independence of its Frobenius characteristic polynomial. A functorial local comparison identifies its de Rham and $\ell$-adic determinant lines; independence of the quadratic characters and Chebotarev then identify their signs. Neither absolute tensor squares nor algebraic projectors onto the fixed parts are assumed. The arithmetic descent has antecedents in work on Artin motives, and the geometric hypothesis is related to monodromy criteria for weak absoluteness. We specify the scope of the resulting criterion; it does not establish the general absolute Hodge conjecture.
+\end{abstract}
+
+\section{Statement and scope}
+For a smooth projective complex variety $X$, write $H_B^m(X)(p)$ for singular cohomology with rational coefficients and Tate twist, $H_{\dR}^m(X)(p)$ for algebraic de Rham cohomology, and $H_\ell^m(X)(p)$ for rational $\ell$-adic cohomology. All use the usual comparison maps, including the Tate factors. For $m=2p$, a rational Hodge class has type $(0,0)$. We use Deligne's simultaneous definition \cite[\S2]{Deligne}: a rational Hodge vector $a$ is absolute if for every $\sigma\in\Aut(\C)$ there is a single rational Hodge vector on $X^\sigma$ inducing both $\sigma(a_{\dR})$ and every $\sigma(a_\ell)$. A statement about rationality of the de Rham conjugate alone does not give this simultaneous assertion.
+
+Let $f:U\to S$ be smooth and projective of pure relative dimension $n$, over $\Q$, with $S$ smooth, geometrically connected, quasi-projective and nonempty. Fix $m=2p$, $0\le p\le n$. Let $\bbV_B=R^m f^{\rm an}_*\Q(p)$, with its de Rham and $\ell$-adic counterparts. We allow the following precise summands.
+
+\begin{definition}\label{def:admissible}
+An admissible summand $\bbW$ is the image of an idempotent $e$ on $\bbV$ with these properties.
+\begin{enumerate}
+\item Its Betti realization is a morphism of rational variations of Hodge structure. The de Rham realization is algebraic, horizontal and defined over $\Q$; the $\ell$-adic realization is a lisse-sheaf morphism over $S/\Q$ for each $\ell$. All commute with the complex comparison isomorphisms and algebraic transport under $\sigma\in\Aut(\C)$.
+\item At each algebraic point and each embedding of its residue field into $\overline{\Q}_\ell$, the idempotents commute with the functorial de Rham comparison over $B_{\dR}$.
+\item After spreading out over some $\Z[1/N]$, all $e_\ell$ extend as lisse-sheaf idempotents over the part where $\ell$ is invertible. At every closed point $x$ in a finite-field fibre of this model, the characteristic polynomial of geometric Frobenius on $\bbW_{\ell,\bar x}$ has rational coefficients independent of $\ell\ne\operatorname{char} k(x)$.
+\end{enumerate}
+\end{definition}
+The condition is on the ambient summand, not the selected fixed part. Concrete cases are the identity, the primitive middle or lower-degree projector from a relative ample line bundle, and a relative rational algebraic correspondence acting idempotently on the specified degree. Section~\ref{sec:admissible} verifies these cases. One may use any summand satisfying Definition~\ref{def:admissible}; in particular the theorem does not presume the standard conjecture of Lefschetz type.
+
+\begin{theorem}[Fixed-part determinant]\label{thm:main}
+For $s\in S(\C)$ set
+\[
+ A_s=(\bbW_{B,s})^{\pi_1(S(\C),s)},\qquad r=\dim_\Q A_s>0.
+\]
+The rational line $\bigwedge^r A_s$ consists of absolute Hodge classes in $H_B^{mr}(U_s^r)(pr)$, using the exterior-power inclusion into the K\"unneth tensor summand. In particular, if $r=1$, every rational vector of $A_s$ is absolute on $U_s$. The assertion holds at every complex point, not only algebraic points of $S$.
+\end{theorem}
+
+\begin{corollary}[Connected geometric monodromy]\label{cor:connected}
+Let $H$ be the Zariski closure of the Betti geometric monodromy on $\bbW_{B,s}$. If $\dim_\Q(\bbW_{B,s})^{H^\circ}=1$, every rational vector of this line is absolute Hodge.
+\end{corollary}
+The determinant assertion does not say that every vector in a higher-dimensional fixed part is Hodge or absolute. The hypothesis over $\Q$ is significant: over a number field $K$ the proof gives simultaneous descent under $\Aut(\C/K)$, not automatically under embeddings moving $K$. No rational point of $S$ is required. The connected-monodromy corollary is stated for rank one, not for an arbitrary dimension of connected invariants.
+
+\section{Admissible geometric summands}\label{sec:admissible}
+For the identity, complex and local comparisons are the usual comparison theorems for smooth proper varieties \cite{Faltings,Tsuji}. Smooth proper base change gives the lisse models; the Weil conjectures give independence of characteristic polynomials in each degree.
+
+For $m\le n$, a relative ample class $L$ gives the primitive space $\ker(L^{n-m+1})$ and the Lefschetz direct sum with $L H^{m-2}$. For $m=0$ the second summand is zero. The Tate twists are understood so these maps preserve weight. Hard Lefschetz constructs the projection from this decomposition in all realizations, and all comparisons and base change respect it. In particular, this construction needs no algebraic inverse Lefschetz correspondence. At every good finite-field point the primitive characteristic polynomial is the ratio of the degree $m$ normalized polynomial to the degree $m-2$ polynomial normalized by twist $p-1$. Both are rational and independent of $\ell$. This proves all the required properties for the primitive summand. The same argument applies to primitive pieces transported by powers of $L$.
+
+For a rational relative algebraic cycle on $U\times_S U$ of relative codimension $n$, its degree-preserving endomorphisms are compatible with all comparisons, including local comparison, by compatibility of pullback, cup product, cycle classes and proper pushforward. Assume its action on the specified degree is idempotent in Betti cohomology. It is then idempotent in all characteristic-zero realizations. Spread the data and the cycle out, shrinking the integer base; the idempotent identity persists in each lisse sheaf on the connected model because it holds at a geometric generic stalk. The fibre action is represented by the refined restriction of the spread cycle to the smooth fibre. No simultaneous vanishing in other degrees is required.
+
+Here is the finite-field characteristic-polynomial justification in that last case. Write $F$ for geometric Frobenius on cohomology of a smooth projective fibre. The ordinary cohomology Frobenius polynomials in distinct degrees are rational, independent of $\ell$ and mutually coprime, since their roots have distinct weights. The Chinese remainder theorem gives a single polynomial $h\in\Q[T]$ equal to 1 modulo the degree $m$ characteristic polynomial and 0 modulo all the others. Cayley--Hamilton works even without semisimplicity. Therefore $h(F)$ is the degree $m$ projection in cohomology. The alternating trace of $eF^k h(F)$ is an intersection number of correspondences: Frobenius is represented by the graph of the power Frobenius endomorphism, with the pullback convention, and $h$ is a rational polynomial. This is the usual trace argument of Katz--Messing \cite{KM}; in particular, it does not require an algebraic projector onto the fixed part. It gives $\Tr(eF^k\mid H^m)$ independent of $\ell$ for every $k\ge 0$ (with the common Tate factor after normalization). Since $e$ commutes with Frobenius and is idempotent, these are the power traces on its image. Newton identities give the required characteristic polynomial, including its dimension. One can also compose such projectors with the primitive projector when they preserve the Lefschetz splitting and the corresponding lower-degree summand, using the same difference-of-traces argument. These verifications establish concrete, noncircular instances of Definition~\ref{def:admissible}.
+
+\section{The fixed part on one compactification}\label{sec:compact}
+Choose a smooth projective compactification $Y/\Q$ of $U$ whose boundary is a simple normal crossings divisor, using resolution in characteristic zero. The total space is smooth and quasi-projective because $f$ is smooth projective and $S$ smooth quasi-projective. Denote the inclusion of a fibre into $Y_\C$ by $j_s$. Put $T_B=H_B^m(Y)(p)$. The restriction followed by the summand map is
+\[
+ R_s=e_sj_s^*:T_B\longrightarrow \bbW_{B,s}.
+\]
+The restrictions of global cohomology classes define flat sections, so $R_s$ is a morphism from a constant local system. The base $S(\C)$ is connected. Its kernel $N_B$ is independent of $s$, and the global invariant cycle theorem gives $\im R_s=A_s$ \cite{DeligneHodgeII,VoisinBook}. Indeed the theorem gives all the invariant cycles for the full cohomology, and applying a monodromy-equivariant idempotent takes these onto the invariants in its image. Each $R_s$ is a morphism of pure Hodge structures; hence $N_B$ is a Hodge substructure of $T_B$.
+
+Choose a rational polarization $q$ of $T_B$ using a rational ample line bundle on $Y$ and the signed primitive Lefschetz pairings. If $Y$ has components, use the direct sum componentwise (one can choose a common pure-dimensional compactification here). Hard Lefschetz, cup product, trace and Tate normalization produce the same pairings in every realization; they commute with conjugation and with local de Rham comparison. This use of the polarization does not assert that its inverse Lefschetz operators are induced by algebraic correspondences. Polarizability implies nondegeneracy on a Hodge substructure. Set
+\[
+ M_B=N_B^{\perp_q}\subset T_B.
+\]
+It has rank $r$, and $R_s:M_B\to A_s$ is a rational Hodge isomorphism at every $s$.
+
+Let $N_{\dR}$ and $N_\ell$ be the comparison images of $N_B$ in $T_{\dR,\C}$ and $T_\ell$. Since the maps $R_s$ in all realizations commute with conjugation, their kernels at $s^\sigma$ are the transported kernels at $s$. By Betti comparison and the constancy of $N_B$, these are the same subspaces of the cohomology of the \emph{single} variety $Y/\Q$. Thus $N_{\dR}$ is invariant under every $\sigma\in\Aut(\C/\Q)$ and descends to a rational de Rham subspace. For example, in a fixed rational basis the unique reduced row-echelon matrix representing this subspace is fixed entry by entry, so its entries lie in $\Q$. The $N_\ell$ are $G_\Q$-stable, where $G_\Q=\Gal(\overline{\Q}/\Q)$; every element of $G_\Q$ extends to an automorphism of $\C$. The orthogonal complements $M_{\dR}$ and $M_\ell$ therefore have the same descent properties. We use $M_{\dR}$ for the subspace over $\Q$, not just its complexification.
+
+\begin{lemma}[Local comparison of the selected subspaces]\label{lem:local}
+For every $\ell$ and every embedding $\overline{\Q}\hookrightarrow\overline{\Q}_\ell$, the de Rham comparison of $Y/\Q_\ell$ identifies
+\[
+ M_\ell\otimes_{\Q_\ell} B_{\dR}\quad\text{with}\quad
+ M_{\dR}\otimes_\Q B_{\dR}.
+\]
+\end{lemma}
+\begin{proof}
+Choose any closed point of $S/\Q$, with residue number field $L$, and an embedding in $\C$. This exists for a nonempty finite-type $\Q$-scheme. Use also the chosen embedding $\overline{\Q}\hookrightarrow\overline{\Q}_\ell$ to view $L$ in a finite extension of $\Q_\ell$. At this fibre $R=e j^*$ is a composition of functorial comparison-compatible maps by Definition~\ref{def:admissible}. The comparison of $Y$ after local base extension is the base extension of its comparison over $\Q_\ell$. Consequently the kernels of these two maps after extension to $B_{\dR}$ correspond. Their de Rham and $\ell$-adic kernels before extension are exactly the subspaces just constructed by complex comparison. The pairing $q$ also commutes with comparison; taking orthogonal complements gives the assertion. This proves comparison for the selected subspaces, rather than assuming it from their invariance or from separate rationality.
+\end{proof}
+
+\section{Independence of fixed-part Frobenius}\label{sec:frob}
+\begin{lemma}[Top-weight extraction]\label{lem:weight}
+Let $B/\F_q$ be smooth and geometrically connected of dimension $d$. Let $\mathcal W_\ell$ be lisse pointwise pure sheaves of weight zero, with rational local Frobenius characteristic polynomials independent of $\ell\ne\operatorname{char}\F_q$. Put $A_\ell=H^0(B_{\overline{\F}_q},\mathcal W_\ell)$. The geometric Frobenius characteristic polynomials of $A_\ell$ are rational and independent of $\ell$.
+\end{lemma}
+\begin{proof}
+Fix embeddings of coefficient algebraic closures into $\C$. Evaluation at a closed point of degree $k$ embeds $A_\ell$ into its stalk, equivariantly for the $k$th power of Frobenius. Thus the eigenvalues $\lambda_{\ell,j}$ on $A_\ell$ have absolute value 1, and are algebraic since their $k$th powers are algebraic. Consider the sequence
+\[
+ a_N=q^{-dN}\sum_{x\in B(\F_{q^N})}
+ \Tr(\Frob_{q^N,x}\mid\mathcal W_{\ell,\bar x}^{\vee}).
+\]
+Local compatibility makes this a rational sequence independent of $\ell$: at a point of degree dividing $N$ the trace is a power trace of inverse eigenvalues. The Grothendieck trace formula and Poincar\'e duality identify the top compactly supported cohomology of the dual sheaf with $A_\ell^\vee(-d)$. Its normalized trace is $\sum_j\lambda_{\ell,j}^{-N}$. In lower degrees the weights are at most the degree, by the weight bound for compactly supported cohomology of a pure weight-zero sheaf \cite[Thm.~3.3.1]{WeilII}. Hence
+\begin{equation}\label{eq:trace}
+ a_N=\sum_j \lambda_{\ell,j}^{-N}+O_\ell(q^{-N/2}).
+\end{equation}
+Here and below traces of powers use eigenvalues counted with algebraic multiplicities, and need no semisimplicity. When $d=0$ there are no lower terms.
+
+For any pair of coefficient primes subtract their versions of \eqref{eq:trace}. This gives a finite sum $\sum_\zeta c_\zeta\zeta^N$ tending to zero, with distinct $\zeta$ on the unit circle. Multiply by $\overline{\zeta_0}^N$ and average for $1\le N\le L$. The average tends to zero on the left, and to $c_{\zeta_0}$ on the right by the geometric-series formula. Each coefficient vanishes, so the two multisets are identical. The argument also works for any two embeddings of the eigenvalue fields into $\C$, since the sequence is rational and all the eigenvalues satisfy the same weight bound. Thus the common polynomial is rational. This proves the lemma without assuming compatibility of any individual invariant subspace in advance.
+\end{proof}
+
+\begin{lemma}[Good reduction of the fixed part]\label{lem:good}
+There is an integer $N_0$ such that, at every prime $v\nmid N_0$ and for every $\ell\ne v$, $M_\ell$ is unramified at $v$, and as a Frobenius representation its reduction is
+\[
+ H^0(S_{\overline{\F}_v},\bbW_\ell).
+\]
+In particular the Frobenius characteristic polynomials on $M_\ell$ at $v$ are independent of $\ell\ne v$.
+\end{lemma}
+\begin{proof}
+Spread out the family, compactification and inclusion, ample bundles and the idempotent data over $\Z[1/N_0]$. Enlarge $N_0$ so that $Y$ is smooth projective, the open total space is the complement of a relative normal crossings boundary with good smooth strata, $S$ is smooth with nonempty geometrically connected fibres, and $f$ is smooth projective. Such spreading is possible for these finite-presentation characteristic-zero data; geometric smoothness and connectedness conditions can be secured after shrinking. Boundary components may be split after a finite residue extension when applying weights. Definition~\ref{def:admissible} supplies the common good model for the summand. For each $\ell\ne v$, on the portion of the model where $\ell$ is invertible there is a map of lisse sheaves from the pullback of $H^m_\ell(Y)(p)$ to $\bbW_\ell$, by restriction and $e_\ell$. At a characteristic-zero geometric stalk its kernel is $N_\ell$ and the image is $M_\ell$. The ambient $Y$-representation is unramified at $v$ by smooth proper base change, hence so are $N_\ell,M_\ell$. On the connected model the same restriction identifies the image with the pullback of $M_\ell$: this follows by checking kernel and injectivity at one geometric stalk of lisse sheaves. Restricting to the finite-field fibre therefore gives this image as a constant geometric local system with the specified arithmetic Frobenius action.
+
+We check that the image there is the entire geometric fixed part, not just a subspace of it. Work over $\overline{\F}_v$ with the descended Frobenius action. Relative hard Lefschetz and the Leray degeneration theorem for the smooth proper map $f$ give surjectivity of the edge map
+\[
+ H^m(U)(p)\longrightarrow H^0(S,R^m f_*\Q_\ell(p)).
+\]
+See Deligne \cite{DeligneLeray}. The target is pure of weight zero by evaluation at a finite-degree closed point, as in Lemma~\ref{lem:weight}. On the other hand, the quotient of $H^m(U)(p)$ by the image of $H^m(Y)(p)$ has weights at least 1. To see this, delete the smooth boundary components successively (over a finite extension if needed). At each step the new quotient of degree $m$ cohomology injects by the Gysin sequence into degree $m-1$ cohomology of the deleted smooth, possibly open, divisor, with twist $p-1$. The latter has weights at least $(m-1)-2(p-1)=1$, by the lower weight bound for smooth varieties \cite{WeilII}. Taking successive images and quotients gives the claimed bound. Passing to a finite residue extension does not change the conclusion about weights. A Frobenius-equivariant map from weights at least 1 to weight zero is zero, by disjoint eigenvalue absolute values. It follows that $H^m(Y)(p)$ already surjects onto the geometric invariant cycles of the full cohomology. Applying $e_\ell$ gives exactly the invariant cycles of $\bbW_\ell$. This proves the asserted identification, including equality of ranks at good reduction. Finally apply Lemma~\ref{lem:weight}, with the purity and compatibility of the ambient summand from Definition~\ref{def:admissible}.
+\end{proof}
+
+\section{The simultaneous determinant sign}\label{sec:sign}
+Take $D_B=\bigwedge^r M_B$, a rational Hodge line of weight zero, hence of type $(0,0)$. It sits in the cohomology of $Y^r$ by the alternating inclusion of the exterior power into the $r$-fold tensor product (and K\"unneth); the degree $m$ is even. Let $D_{\dR}$ and $D_\ell$ be the corresponding lines. The determinant of $q|_{M}$ gives a nondegenerate rational pairing on the line in all realizations, respected by comparisons and transport. It is the pairing on decomposable elements given by the determinant of the matrix of pairings. Fix $b\ne 0$ in $D_B$, and a rational de Rham basis $u$ in $D_{\dR}$ over $\Q$. Write $b_{\dR}=c u$ for $c\in\C^\times$. Comparison of the pairings yields
+\begin{equation}\label{eq:square}
+ c^2=\frac{q_D(b,b)}{q_{D,\dR}(u,u)}\in\Q^\times.
+\end{equation}
+Thus $c\in\overline{\Q}$ and $\sigma(c)/c=\chi_{\dR}(\sigma)$ defines a continuous quadratic character of $G_\Q$, allowing the trivial character. Likewise $G_\Q$ preserves the line $D_\ell$ and its nondegenerate pairing, hence acts on $b_\ell$ by a continuous character $\chi_\ell:G_\Q\to\{\pm1\}$.
+
+By Lemma~\ref{lem:local}, local comparison of the determinant lines at $\ell$ sends $b_\ell$ to $t u$, where $t\in B_{\dR}^\times$ satisfies the same equation \eqref{eq:square}. After embedding $\overline{\Q}$ in $\overline{\Q}_\ell$, its only possible roots in the field $B_{\dR}$ are $c$ and $-c$. Equivariance under the local Galois group therefore gives
+\begin{equation}\label{eq:local}
+ \chi_\ell|_{G_{\Q_\ell}}=\chi_{\dR}|_{G_{\Q_\ell}}.
+\end{equation}
+This equality alone does not identify global characters: each $\ell$ gives a potentially different quadratic character. Lemma~\ref{lem:good} supplies the missing global input. At every good $v\ne\ell$, $\chi_\ell(\Frob_v)$ is the determinant of the common fixed-part characteristic polynomial. For any pair $\ell,\ell'$ the two characters coincide at Frobenius elements outside a finite set, so by Chebotarev they are identical globally. Call the common character $\chi$. For each good prime $v$ choose $\ell=v$ in \eqref{eq:local}. Then $\chi$ and $\chi_{\dR}$ coincide on the corresponding local group. At primes where both are unramified their Frobenius signs agree. Chebotarev once again gives
+\[
+ \chi_{\dR}=\chi=\chi_\ell\quad\text{for every }\ell.
+\]
+Geometric versus arithmetic Frobenius conventions do not affect signs. Since $Y$ is defined over $\Q$, every $\sigma\in\Aut(\C)$ acts on its cohomological realizations via transport to the same variety; on the selected line these actions factor through the restriction to $\overline{\Q}$. They now give one and the same rational Hodge conjugate $\chi(\sigma)b$. This proves that $b$ is absolute on $Y^r$ in the simultaneous sense, not just separately rational in each realization.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The map $\bigwedge^r R_s$ identifies $D_B$ with $\bigwedge^r A_s$. On products it is induced by restriction $j_s^*$, the comparison-compatible summand map, and the exterior inclusion. All commute with conjugation; $R_{s^\sigma}$ takes the single rational conjugate $\chi(\sigma)b$ to the required simultaneous rational Hodge class on the conjugate fibre. This works also at transcendental points because the maps were constructed over the family, not by using local comparison at those points. Multiples and the zero vector are immediate.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:connected}]
+Let $L=(\bbW_{B,s})^{H^\circ}$. On a finite-index subgroup of the geometric monodromy, the fixed part is exactly $L$. Such a subgroup is realized by a connected finite \'etale cover of the complex base; the fixed-part theorem over $\C$ (or restriction from a smooth projective compactification) makes $L$ a rational Hodge substructure. Since its rank is one and its weight zero, it has type $(0,0)$, and the relative polarization restricts nondegenerately to it. Using a relative ample class, take the restriction of the full polarization to $\bbW$; its nondegeneracy follows because the summand is a Hodge substructure, not because $e$ is orthogonal.
+
+Fix a coefficient prime $\ell_0$. Comparison with the topological fundamental group identifies the connected algebraic geometric monodromy after extension of scalars with the connected Zariski closure of the $\ell_0$-adic geometric monodromy. Indeed the topological group has dense image in the profinite geometric fundamental group and in its continuous $\ell_0$-adic representation; algebraic closure commutes with scalar extension for the rational Betti representation. Consequently $L_{\ell_0}$ is preserved by the full arithmetic fundamental group of $S$, which normalizes the geometric group and its identity component. The restriction of the polarization is nondegenerate, and arithmetic monodromy preserves it. Its action on the line is therefore a continuous sign character. If that character is trivial on geometric monodromy, the full geometric fixed part is already exactly $L$. Otherwise the kernel of the arithmetic sign character defines a finite \'etale double cover over $\Q$ which is geometrically connected, since geometric monodromy surjects onto its deck group. Its geometric monodromy has the same connected Zariski closure and acts trivially on $L$; its full fixed part is exactly $L$. The cover is smooth quasi-projective, and the admissible summand pulls back with all its properties (spread the finite \'etale cover out after shrinking). Apply Theorem~\ref{thm:main} with $r=1$ on this cover and any complex lift of $s$. The fibre is the original variety, so the resulting absoluteness is the desired one.
+\end{proof}
+
+\section{Rank-one jumps and orientation in higher rank}
+A useful weakening of the rank-one condition comes from comparing nested geometric fixed parts. It requires neither of the fixed parts to be of Hodge type $(0,0)$.
+\begin{corollary}[Rank-one fixed-part jump]\label{cor:jump}
+Let $g:T\to S$ be a morphism over $\Q$, with $T$ smooth, geometrically connected and quasi-projective, and $t\in T(\C)$, $s=g(t)$. In the common fibre of the family and its pullback write $A=A_s$ and $B=(g^*\bbW_{B,t})^{\pi_1(T(\C),t)}$. Then $A\subset B$. If $\dim B=\dim A+1$, the line $B\cap A^\perp$ for a relative comparison-compatible polarization consists of absolute Hodge classes. The same assertion holds for any nested pair of full fixed parts obtained in the same fibre from families satisfying Theorem~\ref{thm:main}, with comparison-compatible identifications in that fibre under every conjugation.
+\end{corollary}
+\begin{proof}
+Both subspaces are rational Hodge substructures, so the polarization is nondegenerate on them. Set $k=\dim A$. By Theorem~\ref{thm:main}, choose nonzero absolute determinant vectors $u\in\bigwedge^k A$ and $v\in\bigwedge^{k+1}B$ (use $u=1$ if $k=0$). The polarization induces contraction
+\[
+ \bigwedge^k\bbW_s\otimes\bigwedge^{k+1}\bbW_s\longrightarrow\bbW_s.
+\]
+Explicitly, for $u=a_1\wedge\cdots\wedge a_k$ and $v=b_0\wedge\cdots\wedge b_k$, the output is
+\[
+ \sum_{j=0}^k(-1)^j\det(q(a_i,b_h))_{1\le i\le k,\,0\le h\le k,\,h\ne j}\,b_j.
+\]
+Choose a basis $a_1,\dots,a_k$ of $A$ and a nonzero $z\in B\cap A^\perp$. Since $B=A\oplus(B\cap A^\perp)$, the displayed formula on $v=z\wedge a_1\wedge\cdots\wedge a_k$ gives $\det(q(a_i,a_j))z$, a nonzero vector of the desired line. All other choices of determinant generators change this only by a nonzero rational scalar. Contraction uses just the comparison-compatible polarization and the tensor operations on cohomology, so it carries the two absolute determinant classes to an absolute class in the fibre. This proves the assertion.
+\end{proof}
+In particular, a flag of such nested fixed parts with successive rank-one jumps gives absolute generators for the successive orthogonal lines. Also, if a fixed part of rank $r$ contains $r-1$ independent known absolute classes, the same contraction with their exterior product proves that the remaining orthogonal line is absolute; all of that fixed part is then absolute. These conclusions do not assume external-square absoluteness of the new line.
+
+\subsection{An odd-rank criterion with projective comparisons}
+The determinant theorem also addresses a higher-rank case in which projective comparisons are already established. This does not replace the rank-one theorem's unconditional fixed-part mechanism.
+\begin{corollary}\label{cor:odd}
+Under Theorem~\ref{thm:main}, assume $r$ is odd and every rational vector $a\in A_s$ has absolute external square $a\boxtimes a$. Then every vector of $A_s$ is absolute.
+\end{corollary}
+\begin{proof}
+Fix $\sigma$. The conjugate of the square of a nonzero $a$ has one rational tensor matrix $(u_{ij})$ in a rational Betti basis of the target cohomology. In every $\Q_\ell$ it is $x_\ell x_\ell^t$ and in the complex Betti realization it is $x_\infty x_\infty^t$. Pick $j$ with $u_{jj}\ne0$. All its prime valuations are even, since it is a square in every $\Q_\ell$. Thus it is $\pm c_0^2$ with $c_0\in\Q^\times$; the negative sign is impossible in $\Q_3$. Set $w_i=u_{ij}/c_0$. Each realization of the transported vector is $w$ or $-w$. The de Rham conjugate is Hodge by the preserved filtration and rationality; since the target summand and fixed-part restriction commute with conjugation, it lies in $A_{s^\sigma}$. (Equivalently, the construction in Section~\ref{sec:compact} transports the entire fixed-part subspace.) The transported de Rham vectors define an invertible rational linear map $B_\sigma:A_s\to A_{s^\sigma}$. For each $\ell$ the transported $\ell$-adic vectors define a linear map after scalar extension, agreeing with $B_\sigma$ on each rational vector up to sign. Comparing $a_i,a_j,a_i+a_j$ for distinct basis vectors shows that the sign is constant on a basis, hence the $\ell$-adic map is $\epsilon_\ell B_\sigma$ with $\epsilon_\ell\in\{\pm1\}$. For rank one this conclusion is immediate. Theorem~\ref{thm:main} identifies the determinant maps in all comparisons, so $\epsilon_\ell^r=1$. Oddness gives $\epsilon_\ell=1$. Since $\sigma$ was arbitrary, the simultaneous assertion follows.\end{proof}
+
+\section{Relation to previous work and the remaining problem}
+Deligne's theorem for abelian varieties and Principle B \cite{Deligne} establish absoluteness in important settings, or propagate it from a known absolute fibre. Here no absolute starting fibre is assumed. Voisin \cite{VoisinWeak} and Urbanik \cite{Urbanik} develop deformation and monodromy criteria for weak absoluteness or rationality under conjugation. In particular, Urbanik's rank-one connected fixed-part setting is directly relevant, and his results have a wider geometric domain than the $\Q$-defined family here. The present proof targets the simultaneous comparison: local comparison of the chosen subspaces is obtained from actual restriction maps, and the sign is synchronized by a global compatible-system calculation. It would be incorrect to infer this merely from the fact that a rational line transports to a rational line.
+
+The determinant of full geometric cohomology and its relation to the de Rham discriminant have substantial antecedents in Saito \cite{Saito} and Saito--Terasoma \cite{ST}. Here we isolate the fixed-part factor, not the determinant of the full cohomology or the alternating determinant of a complex. In motivated-cycle language a restriction image admits a motivated projector, by the semisimplicity and Lefschetz formalism of Andr\'e \cite{Andre}. We do not claim absence of motivated projectors; the point is that the existence of an algebraic projector onto the selected line, or the absoluteness of a generator of that line, is not required.
+
+Kisin--Wortmann's Artin-motive theorem \cite{KW} is an important antecedent for the arithmetic step: its category incorporates comparison and compatibility conditions and it identifies objects of trivial Hodge filtration with Artin motives there. We use only the rank-one character argument of Section~\ref{sec:sign}, including a direct Betti-oriented sign check. The substantive geometric inputs here are the comparison of the selected kernels (Lemma~\ref{lem:local}) and the derivation of compatibility of the selected Frobenius factors (Lemmas~\ref{lem:weight}--\ref{lem:good}). The trace extraction is also a standard kind of weight/L-function argument; no priority is asserted for the lemma or for the synthesis. Recent work of Kahn--Otsubo \cite{KO} studies invertible motives and compatible realizations; their abelian-type results should not be assumed for arbitrary Hodge subobjects. The proof here only uses local comparison for actual geometric maps and the explicitly admissible ambient summands.
+
+For a base over a number field $K$, the same compactification and arithmetic arguments apply with $G_K$ and good places of $K$. At a place $v$ of residue characteristic $\ell$, apply comparison over $K_v$ in the corresponding embedding. Chebotarev over $K$ synchronizes the characters on $G_K$. This proves the assertion relative to $\Aut(\C/K)$, but not for an arbitrary embedding of $K$ into $\C$. The proof over $\Q$ avoids that issue because all conjugations keep the very same ambient $Y$ and its Betti kernel.
+
+Here is the shortest possible route from the rank-one criterion to the full conjecture. Given an arbitrary Hodge vector $a$ on a smooth projective complex variety, find a family of the stated kind and an admissible summand whose connected fixed part is exactly the line of $a$, or a rank-one jump of full fixed parts as in Corollary~\ref{cor:jump}, possibly in an auxiliary geometric cohomology group from which a comparison-compatible correspondence recovers $a$. Corollary~\ref{cor:connected} or \ref{cor:jump} would then make that vector absolute, and functoriality would make $a$ absolute. The first implication is unproved. Algebraicity of Hodge loci \cite{CDK} does not give this $\Q$-defined family with a rank-one geometric fixed part. A finite \'etale cover cannot shrink the connected fixed subspace. A Hodge locus can have a higher-dimensional fixed part or no useful positive-dimensional deformation. Descent over a number field does not by itself synchronize the Betti choices across embeddings moving that field. Restriction of scalars generally introduces several conjugate fixed lines rather than the required one, and its determinant controls their product, not each vector. In higher rank, compatible Frobenius polynomials alone control representation characters, not a particular rational Betti comparison map; Corollary~\ref{cor:odd} needs its separate projective hypothesis. These are actual limits of the method, not claims that the general implication is false.
+
+The theorem therefore proves simultaneous absolute descent for a geometrically specified class of variable families and their fixed-part determinants, without assuming absolute squares. It gives no construction of the required monodromy locus for an arbitrary Hodge class and no solution of the full conjecture. In particular no example of a nonabsolute geometric Hodge class is claimed. Further research should focus on the geometric isolation/descent of Hodge lines, not on another formal quadratic-sign calculation.
+
+\paragraph{Disclosure and status.} This note was developed and written with substantial assistance from OpenAI ChatGPT (regular Chat). The email addresses are contact bylines only. The proof has undergone an internal adversarial mathematical check, not independent human peer review. No mathematical priority or prize eligibility is asserted. This is a standalone research checkpoint; it does not rely on the earlier quadratic-obstruction manuscript.
+
+\begin{thebibliography}{99}
+\bibitem{Andre} Y. Andr\'e, Pour une th\'eorie inconditionnelle des motifs, \emph{Publ. Math. IH\'ES} 83 (1996), 5--49.
+\bibitem{CDK} E. Cattani, P. Deligne and A. Kaplan, On the locus of Hodge classes, \emph{J. Amer. Math. Soc.} 8 (1995), 483--506.
+\bibitem{DeligneLeray} P. Deligne, Th\'eor\`eme de Lefschetz et crit\`eres de d\'eg\'en\'erescence de suites spectrales, \emph{Publ. Math. IH\'ES} 35 (1968), 107--126.
+\bibitem{DeligneHodgeII} P. Deligne, Th\'eorie de Hodge II, \emph{Publ. Math. IH\'ES} 40 (1971), 5--57.
+\bibitem{WeilII} P. Deligne, La conjecture de Weil II, \emph{Publ. Math. IH\'ES} 52 (1980), 137--252.
+\bibitem{Deligne} P. Deligne (notes by J. S. Milne), Hodge cycles on abelian varieties, in \emph{Hodge Cycles, Motives, and Shimura Varieties}, LNM 900, Springer (1982), 9--100, \S2 and Principle B. \url{https://www.jmilne.org/math/Documents/Deligne82.pdf}.
+\bibitem{Faltings} G. Faltings, $p$-adic Hodge theory, \emph{J. Amer. Math. Soc.} 1 (1988), 255--299.
+\bibitem{KM} N. M. Katz and W. Messing, Some consequences of the Riemann hypothesis for varieties over finite fields, \emph{Invent. Math.} 23 (1974), 73--77.
+\bibitem{KW} M. Kisin and S. Wortmann, A note on Artin motives, \emph{Math. Res. Lett.} 10 (2003), 375--389. DOI: \href{https://doi.org/10.4310/MRL.2003.v10.n3.a7}{10.4310/MRL.2003.v10.n3.a7}.
+\bibitem{KO} B. Kahn and N. Otsubo, Periods and CM motives of abelian type, arXiv:2611.13723 (2026), \url{https://arxiv.org/abs/2611.13723}. Cited for context, not as an input to the proof.
+\bibitem{Saito} T. Saito, Jacobi sum Hecke characters, de Rham discriminant, and the determinant of $\ell$-adic cohomologies, \emph{J. Algebraic Geom.} 3 (1994), 411--434.
+\bibitem{ST} T. Saito and T. Terasoma, Determinant of period integrals, \emph{J. Amer. Math. Soc.} 10 (1997), 865--937.
+\bibitem{Tsuji} T. Tsuji, $p$-adic \'etale cohomology and crystalline cohomology in the semi-stable reduction case, \emph{Invent. Math.} 137 (1999), 233--411.
+\bibitem{Urbanik} D. Urbanik, Absolute Hodge and $\ell$-adic monodromy, \emph{Compos. Math.} 158 (2022), 568--584; arXiv:2011.10703, \url{https://arxiv.org/abs/2011.10703}.
+\bibitem{VoisinWeak} C. Voisin, Hodge loci and absolute Hodge classes, \emph{Compos. Math.} 143 (2007), 945--958.
+\bibitem{VoisinBook} C. Voisin, \emph{Hodge Theory and Complex Algebraic Geometry II}, Cambridge University Press, 2003 (global invariant cycles).
+\end{thebibliography}
+\end{document}

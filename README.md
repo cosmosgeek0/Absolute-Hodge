@@ -1,9 +1,17 @@
 # Absolute Hodge
 
+## One-dimensional fixed parts in geometric families
+
+[Read the paper (PDF, 10 pages)](absolute-hodge-geometric-fixed-parts.pdf) · [LaTeX source](absolute-hodge-geometric-fixed-parts.tex)
+
+The paper studies the rational and finite-adic comparison maps on fixed parts of geometric monodromy. Under its family and field hypotheses it treats one-dimensional fixed parts and rank-one jumps.
+
+## First working paper
+
 [Read the working paper (PDF, 11 pages)](absolute-hodge-quadratic-obstruction.pdf) · [LaTeX source](absolute-hodge-quadratic-obstruction.tex)
 
 Assuming the external square of a Hodge class is absolute, the paper examines the remaining signs in the comparison maps. It isolates a restricted descent problem.
 
-This is a partial result. The general conjecture remains unresolved by this work. The paper was developed with substantial AI assistance and has not undergone independent peer review. No priority claim is made.
+These are partial results. The general conjecture remains unresolved by this work. The papers were developed with substantial AI assistance and have not undergone independent peer review. No priority claim is made.
 
 Correspondence · admin@cosmosgeek.org · b321014@iiit-bh.ac.in
