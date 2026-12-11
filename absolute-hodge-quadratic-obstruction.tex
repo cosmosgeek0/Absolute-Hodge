@@ -1,0 +1,251 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\et}{\mathrm{\acute et}}
+\newcommand{\AH}{\mathrm{AH}}
+\newcommand{\BdR}{B_{\mathrm{dR}}}
+\newcommand{\Bcris}{B_{\mathrm{cris}}}
+\title{A quadratic comparison obstruction for\\ absolute Hodge classes\\[3pt]\large Rank-one descent, uniform finiteness, and specialization}
+\author{\texttt{admin@cosmosgeek.org}\\\texttt{b321014@iiit-bh.ac.in}}
+\date{12 December 2026 --- revised research note}
+\begin{document}
+\maketitle
+\begin{abstract}
+Deligne's absolute Hodge condition requires a single rational Betti conjugate matching both de Rham and all finite-adic realizations. Assuming the external square of a nonzero rational Hodge class is absolute in this full sense, we identify the remaining obstruction as comparison signs. Over a finitely generated field of definition, after a finite extension stabilizing the square, all the signs on the stabilizer factor through one finite elementary abelian $2$-group. The proof uses good reduction at number-field points, including at the residue characteristic, and the finite mod-$2$ geometric fundamental group quotient. We also give a reduction of the square-absolute case to a number-field fibre, a conditional compatibility criterion, and an abstract realization countermodel. We prove that the square-absolute locus is a finite union of mutually orthogonal rational subspaces distinguished by their comparison signs; its trivial-sign subspace is the absolute Hodge space. A shift by a known algebraic class shows that the unrestricted square conjecture is equivalent to the original conjecture. No geometric example of a comparison-sign mismatch is known here. These are bounded reductions with substantial antecedents, not a solution of the general conjecture or a claim of priority.
+\end{abstract}
+
+\section{The target and the square hypothesis}
+Let $X/\C$ be smooth projective, $0\le p\le\dim X$, and put
+\[
+ V_B=H^{2p}(X(\C),\Q)(p),\qquad
+ V_\dR=H^{2p}_\dR(X/\C)(p),\qquad
+ V_\ell=H^{2p}_\et(X,\Q_\ell(p)).
+\]
+Use the usual Tate-twisted comparison isomorphisms; in particular the twist in de Rham is normalized consistently with the cycle class and trace maps. Write $a_\dR,a_\ell$ for the components of $a\in V_B$. For every $\sigma\in\Aut(\C)$ these components have algebraic base-change transports to $X^\sigma$. A rational Hodge class $a$ is absolute if the transported components are all the realizations of \emph{one} rational Hodge class on $X^\sigma$. This is Deligne's definition \cite[\S2]{Deligne}; in particular his Question 2.4 distinguishes weaker rationality conditions from this one. We use the full condition throughout. The problem is MathDB 370916 (JSP-001047) \cite{MathDB,Prize}.
+
+We investigate the following hypothesis on a nonzero rational Hodge class:
+\begin{equation}\label{square}
+ T=a\boxtimes a\in H^{4p}((X\times X)(\C),\Q)(2p)
+ \quad\text{is absolute Hodge.}
+\end{equation}
+K\"unneth identifies $T$ with $a\otimes a$ in $V_B\otimes V_B$; all the comparison maps preserve the corresponding K\"unneth components. Condition \eqref{square} is strictly an assumption here, not a general construction for Hodge classes. The zero class needs no argument.
+
+A useful sufficient condition for \eqref{square} is an absolute rank-one projector onto $\Q a$, orthogonal for a comparison-compatible polarization $q$. Indeed, for $P(v)=q(v,a)a/q(a,a)$ one has
+\[
+ a\otimes a=q(a,a)\,(P\otimes 1)q^{-1},
+\]
+where $q^{-1}$ is the inverse bilinear tensor (with the Tate normalization). Conversely $a\otimes a$ determines $P$. The form $q$ can be constructed by the Lefschetz decomposition, signed primitive pairings and trace from a chosen ample line bundle (see \cite[Lemma 21 and Proposition 22]{CS}). All these operations, including inversion of the Lefschetz isomorphisms, are compatible with conjugation and comparison; $q(a,a)$ is positive and rational by the Hodge--Riemann relations. This uses no claim that an inverse Lefschetz operator is algebraic. We may choose the ample bundle over a field of definition after enlarging that field. The equivalence here concerns the \emph{orthogonal} projector and includes its full absolute realization, not an arbitrary rational Betti idempotent.
+
+\section{Exact comparison signs}
+\begin{theorem}\label{sign}
+Under \eqref{square}, for every $\sigma\in\Aut(\C)$ there is a unique rational Hodge class $b_\sigma$ whose de Rham realization is $\sigma(a_\dR)$. For every prime $\ell$ there is a unique $\epsilon_\ell(\sigma)\in\{1,-1\}$ such that
+\begin{equation}\label{signs}
+ \sigma(a_\ell)=\epsilon_\ell(\sigma)(b_\sigma)_\ell.
+\end{equation}
+In particular, $a$ is absolute Hodge if and only if all these signs equal $1$.
+\end{theorem}
+\begin{proof}
+Fix $\sigma$ and put $W=H^{2p}(X^\sigma(\C),\Q)(p)$. Identify the conjugate realizations via the comparisons for $W$. By \eqref{square} there is a common rational tensor $U\in W\otimes W$ whose image equals the square of the transported vector in each realization. This tensor belongs to the indicated rational K\"unneth summand because its complexification does. Write the matrix of $U$ in a rational basis as $(u_{ij})$. Over $\C$ it is the external square of a nonzero vector, so some diagonal $u_{jj}\ne0$. In each $\Q_\ell$, $u_{jj}$ is a square. Therefore all its rational prime valuations are even. Hence $u_{jj}=\pm s^2$ for some $s\in\Q^\times$; the negative sign is impossible in $\Q_3$, since $-1$ is not a square there. Set $w_i=u_{ij}/s$. In any of the realization fields the transported vector has $j$th coordinate $\pm s$ and thus is $\pm w$, with the same sign in every coordinate of that vector. Choose the sign of $w$ matching the de Rham vector. The Hodge filtration is preserved by field base change, so this rational $w$ (with the chosen sign) belongs to $F^0$ and, by rationality and weight zero, has type $(0,0)$. Uniqueness follows from injectivity of each comparison embedding. This proves \eqref{signs} and the criterion.
+\end{proof}
+
+The use of all finite primes is important in this argument: a nonzero rational number being a square at one finite prime and over $\C$ does not suffice. In a polarization proof, one instead uses the positive ratio $q(a,a)/q(b,b)$ for a rational generator $b$ of the conjugate line. The same valuation argument then gives the result without the $\Q_3$ observation.
+
+\section{Uniform finite descent}
+\begin{theorem}\label{finite}
+Suppose \eqref{square} holds. There is a finitely generated subfield $K\subset\C$, over which $X$ is defined, such that $T$ is fixed in every realization by $\Aut(\C/K)$. Write $G_K=\Gal(\overline K/K)$, where $\overline K$ is the algebraic closure of $K$ inside $\C$. There are continuous quadratic (possibly trivial) characters
+\[
+ \chi_\dR,\chi_\ell:G_K\longrightarrow\{1,-1\}
+\]
+satisfying $\sigma(a_i)=\chi_i(\sigma|_{\overline K})a_i$ for $i=\dR,\ell$ and $\sigma\in\Aut(\C/K)$. All these characters factor through one finite elementary abelian $2$-extension $E/K$. In particular the entire tuple is fixed by $\Aut(\C/E)$. For automorphisms fixing $K$ the obstruction of Theorem~\ref{sign} is exactly
+\begin{equation}\label{delta}
+ \delta_\ell=\chi_\ell\chi_\dR.
+\end{equation}
+No independence of $\ell$ is assumed.
+\end{theorem}
+\begin{proof}
+Choose an initial finitely generated field $K_0$ of definition of $X$ and of an ample line bundle. Fix a prime $\ell_0$. The orbit of $T_{\ell_0}$ under $G_{K_0}$ is countable: restriction $\Aut(\C/K_0)\to G_{K_0}$ is surjective by extension of automorphisms using a transcendence basis, and every conjugate of $T$ is rational on the same complex variety. Its stabilizer is closed by continuity. The following is the usual descent argument for absolute classes, cf. Deligne \cite[Proposition 2.9]{Deligne}, applied only to $T$. A profinite group cannot be a countable union of translates of a closed subgroup with empty interior, by the Baire category theorem. The stabilizer is therefore open, and its fixed field $K$ is finite over $K_0$. For $\sigma$ fixing $K$, the transported $T$ is absolute and its $\ell_0$-component equals the original one; injectivity on rational Betti classes gives equality in every realization. In particular $T_\dR$ is defined over $K$ (the fixed field of $\Aut(\C/K)$ in $\C$ is $K$, by extension of embeddings and transcendence bases).
+
+For each $\ell$, the equality $\sigma(a_\ell)^{\otimes2}=a_\ell^{\otimes2}$ implies $\sigma(a_\ell)=\pm a_\ell$, giving a continuous character. For de Rham, write $T_\dR=(t_{ij})$ in a $K$-basis and choose $t_{jj}\ne0$. Then $(a_\dR)_j^2=t_{jj}$ and $(a_\dR)_i=t_{ij}/(a_\dR)_j$. Thus $a_\dR$ is defined over an at most quadratic extension of $K$ and determines $\chi_\dR$. Formula \eqref{delta} follows from the uniqueness of the rational de Rham conjugate, which is $\chi_\dR(\sigma)a$ on the fixed variety.
+
+It remains to show simultaneous finiteness for all $\ell$. First suppose $K$ is a number field, and let $S_X$ be a finite set of finite places outside which $X$ has smooth proper reduction. At a place $v\notin S_X$ of residue characteristic different from $\ell$, smooth proper base change makes $V_\ell$, and hence $\chi_\ell$, unramified. If $v\mid\ell$ and $v\notin S_X$, the good-reduction crystalline comparison theorem \cite{Tsuji} makes $V_\ell$ crystalline. A subrepresentation of a crystalline representation is crystalline. A finite-image crystalline character is unramified: for a finite Galois local extension $L/K_v$ killing it, its crystalline module is
+\[
+ (L_0\otimes_{\Q_\ell}\Q_\ell(\chi_\ell))^{\Gal(L/K_v)},
+\]
+using $\Bcris^{G_L}=L_0$, the maximal unramified subfield of $L$. If inertia acts nontrivially on the character, this invariant space is zero because inertia fixes $L_0$. This contradicts crystallinity in dimension one. Thus all the characters $\chi_\ell$ are unramified outside the \emph{same} finite set $S_X$, including at their own residue characteristic. By Hermite--Minkowski there are finitely many such quadratic characters: local quadratic extensions have bounded discriminant exponents at the fixed finite set and none elsewhere. Equivalently, the square classes with even valuations outside $S_X\cup\{v:v\mid2\}$ form a finite group by the finite class group and the finite generation of $S$-units. Adding the one de Rham character does not affect finiteness. More explicitly, let $S$ contain $S_X$ and the places above $2$. Kummer theory identifies the possible $\chi_\ell$ with a subgroup of
+\[
+ K(S,2)=\{u\in K^\times/K^{\times2}:v(u)=0\pmod 2\text{ for }v\notin S\}.
+\]
+The exact sequence from principal divisors outside $S$ has kernel $\mathcal O_{K,S}^\times/(\mathcal O_{K,S}^\times)^2$ and quotient $\operatorname{Cl}(\mathcal O_{K,S})[2]$. Thus if $r_1,r_2$ are the numbers of real and complex places and $c_S=\dim_{\mathbb F_2}\operatorname{Cl}(\mathcal O_{K,S})[2]$, then $[E:K]\le 2^{r_1+r_2+|S|+c_S+1}$. The extra factor of two allows for $\chi_\dR$. This bound is not a claim of an efficient algorithm for finding $E$.
+
+For general finitely generated $K$, let $k$ be the algebraic closure of $\Q$ in $K$, a number field. Choose a smooth geometrically connected integral $k$-variety $S$ with function field $K$, shrinking so that $X$ spreads to a smooth projective family $f:\mathcal X\to S$. This is possible by spreading out and generic smoothness in characteristic zero; we can take $S$ affine. Each $V_\ell$ is the generic fibre of a lisse sheaf on $S$; the natural surjection $G_K\to\pi_1(S)$ and invariance of the line imply that $\chi_\ell$ factors through $\pi_1(S)$. Fix a closed point $s$ with residue number field $k'$. Its pullback of the line representation is a one-dimensional subrepresentation of the twisted cohomology of $\mathcal X_s$. The preceding number-field argument therefore places all $s^*\chi_\ell$ in a finite set, using the single variety $\mathcal X_s$.
+
+The exact sequence
+\[
+ 1\longrightarrow\pi_1(S_{\bar k})\longrightarrow\pi_1(S)
+   \longrightarrow G_k\longrightarrow1
+\]
+and the comparison of the geometric fundamental group with the profinite completion of the complex topological fundamental group \cite{SGA1} imply that there are only finitely many quadratic characters on $\pi_1(S_{\bar k})$. Indeed the complex variety has the homotopy type of a finite CW complex. The map from quadratic characters of $\pi_1(S)$ to the pair consisting of geometric restriction and pullback at $s$ has finite kernel: in that kernel the character descends to $G_k$ and is trivial on $G_{k'}$, and thus factors through a quotient of the finite Galois group of a normal closure of $k'/k$. Consequently the set of $\chi_\ell$ is finite. This proof requires no comparison in the residue fields of vertical divisors of an arithmetic model of $S$.
+
+The compositum of the quadratic extensions cut out by the finitely many characters and $\chi_\dR$ is the required $E$.
+\end{proof}
+
+\begin{corollary}\label{frobenius}
+In the number-field setting of Theorem~\ref{finite}, all $\delta_\ell$ are unramified outside $S_X$ together with the ramification set of $\chi_\dR$. There is a single finite list of finite places of $K$ at which checking $\delta_\ell(\Frob_v)=1$, for each $\ell$, suffices to prove absoluteness relative to $\Aut(\C/K)$.
+\end{corollary}
+\begin{proof}
+Take a basis of the elementary abelian group $\Gal(E/K)$ and choose a prime outside the finite ramification set for each basis element by Chebotarev. The characters are determined by their values there. This is a finite list of places, not a reduction to finitely many coefficient primes $\ell$. Even when $v\mid\ell$ the value makes sense by the crystalline argument if $v\notin S_X$.
+\end{proof}
+
+\begin{remark}
+For a number field $K$, the extension $E$ of Theorem~\ref{finite} also reduces arbitrary complex automorphisms to finitely many embeddings $E\hookrightarrow\C$: two automorphisms agreeing on $E$ differ on the right by one fixing $E$, and hence give identical transported tuples under the canonical identification. It does not prove compatibility for the embeddings moving $K$. When $K$ is transcendental, this last finite-embedding assertion is not valid.
+\end{remark}
+
+\section{Specialization to a number field}
+\begin{proposition}\label{special}
+Every pair $(X,a)$ satisfying \eqref{square} can be placed, up to isomorphism of the chosen complex fibre, in a smooth projective family over a smooth connected complex base with a global rational flat section specializing to $a$ and to a rational Hodge class $a_s$ on a number-field fibre. Every fibre class has absolute external square. Moreover $a$ is absolute if and only if $a_s$ is absolute.
+\end{proposition}
+\begin{proof}
+Use the field $E$ of Theorem~\ref{finite}, a smooth geometrically connected model $S$ over its number-field constant field, and spread $X$ to a smooth projective family over $S$. The fixed embedding $E\hookrightarrow\C$ gives a complex point $t$ above the generic point of $S$, whose fibre is $X$. The vector $a_{\ell_0}$ is fixed by $G_E$ and hence by $\pi_1(S)$; transport to $t$ and comparison with the complex topological local system show that the rational Betti vector $a$ is fixed by topological monodromy (faithful scalar extension to $\Q_{\ell_0}$). It extends uniquely to a flat rational section on $S(\C)$.
+
+For clarity, the fixed-part Hodge property follows from the global invariant cycle theorem. Take a smooth projective compactification of the total space over $\C$ (resolution in characteristic zero; choose a quasi-projective model). Restriction of its cohomology to the fibre at $t$ has image the monodromy-invariant part. This is a morphism of polarizable rational Hodge structures; semisimplicity supplies a rational Hodge preimage of $a$. Restriction of that preimage gives a flat Hodge section on the whole base, necessarily the one already obtained. Choose any closed point of $S$ and any complex embedding of its residue number field to get $s$. The fibre product family has the flat section $a_u\boxtimes a_u$, absolute at $t$, hence absolute everywhere by Deligne's Principle B \cite[\S2]{Deligne}. The same principle applied to $a_u$, in either direction, proves the last equivalence. The specialization step itself uses only one $\ell_0$ to kill the monodromy sign; the uniform finiteness in Theorem~\ref{finite} is a separate stronger descent statement.
+\end{proof}
+
+\noindent This does not construct an absolute seed at $s$. It shows precisely that such a seed, if supplied by an independent geometric theorem, would be enough in the square-absolute case. It also parallels Voisin's number-field reductions for weakly absolute classes \cite{Voisin}.
+
+\section{A compatibility criterion and its limits}
+Now assume that $X$ is defined over a number field $K$ for which $T$ is fixed, as in Theorem~\ref{finite}. For every $\ell$ and $v\mid\ell$, choose an embedding $\overline K\hookrightarrow\overline{K_v}$ over $K$. Assume additionally that the comparison
+\[
+ I_{\ell,v}:V_\ell\otimes\BdR\simeq H^{2p}_\dR(X/K)(p)\otimes_K\BdR
+\]
+identifies the realizations of $T$, for all such embeddings. This is an extra $p$-adic comparison hypothesis on the absolute square, not part of the definition of absolute Hodge. See also \cite[Conjectures 5.4.2 and 5.4.7]{Lin} for the two distinct general conjectures and the theorem of Blasius in the abelian case. It holds, for example, for an algebraic square defined over $\overline K$ by compatibility of cycle classes with the comparison, and for tensors constructed from algebraic correspondences and inverse Lefschetz isomorphisms over finite extensions. The usual comparison is $G_{K_v}$-equivariant.
+
+\begin{proposition}\label{local}
+Under this extra comparison hypothesis, $\delta_\ell|_{G_{K_v}}=1$ for every $v\mid\ell$. If moreover all $\chi_\ell$ are the same quadratic character of $G_K$, then all $\delta_\ell=1$ on $G_K$. For $K=\Q$ these hypotheses imply full absoluteness of $a$.
+\end{proposition}
+\begin{proof}
+In the field $\BdR$ one has $I_{\ell,v}(a_\ell)^{\otimes2}=a_\dR^{\otimes2}$, where the de Rham vector is viewed via the chosen local embedding. Hence $I_{\ell,v}(a_\ell)=\pm a_\dR$. Apply $g\in G_{K_v}$ and use equivariance. The scalar sign is rational and fixed by $g$; cancellation gives $\chi_\ell(g)=\chi_\dR(g)$. If the $\chi_\ell$ are all one character, the common $\delta$ is trivial on every finite-place decomposition group, by choosing its residue prime as $\ell$. Chebotarev forces $\delta=1$. In the case $K=\Q$ all automorphisms of $\C$ fix $K$, so Theorem~\ref{sign} and \eqref{delta} prove full absoluteness.
+\end{proof}
+
+A sufficient condition for the independence assumption in Proposition~\ref{local} is equality of the Frobenius traces of the one-dimensional lines at all but finitely many finite places, for each pair of coefficient primes, by Chebotarev. This is a condition on the \emph{selected lines}; independence of the ambient cohomology characteristic polynomial does not imply it.
+
+\noindent The finite test of Corollary~\ref{frobenius} gives a weaker sufficient hypothesis than full independence: choose the test places outside $S_X$ and all ramification of $E/K$. For each test place $v$, write $p_v$ for its residue characteristic. It is enough to have local square comparison at $(p_v,v)$ and the equalities
+\[
+ \chi_\ell(\Frob_v)=\chi_{p_v}(\Frob_v)\qquad\text{for every }\ell\text{ and every test }v.
+\]
+Indeed local comparison identifies the latter sign with $\chi_\dR(\Frob_v)$; the selected Frobenius elements generate $\Gal(E/K)$. This is still a condition on all coefficient primes, not a finite computational certificate without a further uniformity theorem.
+
+\begin{corollary}\label{alg}
+Let $X/K$ be smooth projective over a number field $K\subset\C$, of dimension $d$, and let $a$ be a nonzero rational Hodge class of degree $2p$ with twist $p$. Suppose a codimension-$d$ rational algebraic correspondence $R$ on $X\times X$ defined over $K$ acts on $H^{2p}(X(\C),\Q)(p)$ as an idempotent with image $\Q a$. No orthogonality is required of $R$, and its actions on the other degrees are unrestricted. Then $a$ has canonical rational conjugates under $\Aut(\C/K)$. In particular, if $K=\Q$, it is absolute Hodge.
+\end{corollary}
+\begin{proof}
+Choose the ample bundle defining $q$ over $K$. The image of $R$ in degree $2p$ is a common rational Hodge line after every conjugation, since the correspondence is algebraic and cohomological grading is comparison-compatible. Its restriction of $q$ is nondegenerate by positivity on Hodge classes. The orthogonal projector $P$ onto this line is obtained by the same linear-algebra construction in every realization: the kernel is the orthogonal complement of the image. Thus $P$ is absolute, invariant over $K$, and respects the local $p$-adic comparison maps. This assertion uses the compatibility of algebraic correspondences, the Lefschetz isomorphisms and their inverses with these maps, not algebraicity of $P$. The formula in Section 1 gives the same properties for $T$.
+
+Spread $X$ and $R$ over an open set of good reduction. At a finite place $v$ of this open set with residue field of size $N$, let $F$ act by geometric Frobenius on the untwisted cohomology of the special fibre $Y$. By the Weil conjectures the characteristic polynomials $C_j(t)$ of $F$ on $H^j(Y_{\overline{\mathbb F}_N},\Q_\ell)$ for $\ell\ne p_v$ are rational, independent of $\ell$, and pairwise coprime for distinct degrees with nonzero cohomology: roots have complex absolute value $N^{j/2}$. The Chinese remainder theorem supplies a polynomial $e(t)\in\Q[t]$ congruent to $1$ modulo $C_{2p}(t)$ and $0$ modulo each other $C_j(t)$. By Cayley--Hamilton, $e(F)$ is the degree-$2p$ projector on the total cohomology for all such $\ell$. The polynomial in the Frobenius correspondence, with orientation chosen to induce $F$, is a rational algebraic correspondence on $Y\times Y$. This is the standard Katz--Messing construction \cite[Corollary 2]{KM}.
+
+The cohomological correspondence trace formula therefore gives
+\[
+ \operatorname{Tr}(R F\mid H^{2p}(Y_{\overline{\mathbb F}_N},\Q_\ell))
+ =\sum_j(-1)^j\operatorname{Tr}(R F e(F)\mid H^j(Y_{\overline{\mathbb F}_N},\Q_\ell)).
+\]
+The right side is a rational intersection number independent of $\ell$. Smooth proper base change and compatibility of cycle classes identify the actions with those of $R$ and $\Frob_v$ on the generic cohomology. Since $R$ is an idempotent on degree $2p$ commuting with Frobenius, the left side equals $N^p\chi_\ell(\Frob_v)$. No semisimplicity assumption about Frobenius is needed. For every pair of coefficient primes the signs thus agree at all but finitely many $v$. Chebotarev and Proposition~\ref{local} give the claimed comparison on $G_K$, and hence the conclusion over $\Q$.
+\end{proof}
+
+For example, a simple rational eigenvalue (algebraic multiplicity one) of a degree-preserving algebraic correspondence on the indicated cohomology, with eigenline $\Q a$, suffices: a rational polynomial in that correspondence isolates the eigenvalue by the same Chinese remainder argument. The degree-isolation polynomial in the proof above is on the special fibre only; no algebraic K\"unneth projector in characteristic zero is asserted. Nor is there a conclusion that the class itself is algebraic. For general $K$, agreement on $G_K$ does not control embeddings moving $K$. The assumptions of an algebraic image line and of its descent to the specified field of definition are essential inputs, not consequences of the absolute-square hypothesis. This proof is a rank-one application of standard trace compatibility; cf. also \cite[Proposition 3.12]{KO}.
+
+\section{A countermodel to a purely comparison-theoretic shortcut}
+\begin{proposition}\label{model}
+A common rational line, invariant square, uniform finite ramification, and local de Rham comparison of squares at every coefficient prime do not formally imply equality of all comparison signs, even with the usual real-conjugation sign agreement.
+\end{proposition}
+\begin{proof}
+Consider abstract realization data over $\Q$ with Betti line $\Q e$ of type $(0,0)$, de Rham line $\Q e_\dR$ of trivial filtration, and $\ell$-adic lines $\Q_\ell e_\ell$. Identify these bases under the formal comparison maps. Give de Rham the trivial character and all finite-adic lines the trivial character except at $\ell=5$, where use the quadratic character of $\Q(\sqrt6)/\Q$. Give each line the pairing taking its basis vector to norm $1$. The square of each basis is invariant; the common finite ramification set is contained in $\{2,3\}$ (discriminant $24$). The quadratic field is real. At $5$ it splits, since $6$ is a square modulo $5$ and Hensel's lemma lifts a nonzero root. Thus every finite-adic character restricts trivially at its own residue prime. Over each local period field the line comparisons can be taken equivariant and to preserve the squares. Nevertheless a global automorphism nontrivial on $\Q(\sqrt6)$ fixes the de Rham vector and negates the $5$-adic vector. The mismatch cannot be removed by replacing the common rational generator by its negative.
+\end{proof}
+
+This is \emph{not} a smooth projective counterexample. In particular the selected lines are not a compatible system: at $7$, for example, $6$ is a nonsquare modulo $7$, so the $5$-adic sign at $\Frob_7$ differs from the $\ell=11$ sign. The example isolates the precise unjustified inference that local comparison of lines (or squares) forces global comparison of vectors. It does not purport to model every geometric property of cohomology.
+
+\paragraph{Geometric versus formal signs.} Individual nontrivial characters occur in geometry without any discrepancy. For example, take $X=\operatorname{Spec}\Q(\sqrt6)$ over $\Q$ and the difference $a$ of the two point classes over $\C$. Its square is absolute and defined over $\Q$, and every realization has the same nontrivial quadratic character, because Galois permutes the two geometric points and cycle classes commute with transport. Explicitly, if $u$ denotes the generator of $\Q[u]/(u^2-6)$, the de Rham vector is $u/\sqrt6$ under the ordering of embeddings with values $\sqrt6,-\sqrt6$. All the discrepancies $\delta_\ell$ vanish. One can instead take a geometrically connected surface: blow up $\mathbb P^2_\Q$ at a closed point of residue field $\Q(\sqrt6)$ and use the difference of the two exceptional divisor classes. A geometric mismatch would be a counterexample to the full absolute Hodge conjecture (and hence also to the rational Hodge conjecture). None is constructed or known to us.
+
+\section{Structure of the square-absolute locus and a shifted-square test}
+Fix $X,p$ as in Section 1, let $H\subset V_B$ be the rational Hodge subspace, and let
+\[
+ \mathcal S=\{a\in H:a\otimes a\text{ is absolute Hodge}\}.
+\]
+For each $a\in\mathcal S\setminus\{0\}$, write $\epsilon(a)$ for the function $(\sigma,\ell)\mapsto\epsilon_\ell(\sigma)$ of Theorem~\ref{sign}. These are functions, not necessarily group characters on $\Aut(\C)$; the relative characters of Theorem~\ref{finite} concern a fixed field and fixed line.
+
+\begin{theorem}\label{blocks}
+For each realized sign function $e$ define
+\[
+ H_e=\{0\}\cup\{a\in\mathcal S\setminus\{0\}:\epsilon(a)=e\}.
+\]
+Then $H_e$ is a rational vector subspace of $H$, the nonzero subspaces are mutually $q$-orthogonal, and there are at most $\dim H$ of them. Thus $\mathcal S$ is their finite union. The block for the identically $1$ function is exactly the absolute Hodge subspace (including zero). For nonzero $a,b\in\mathcal S$, the tensor $a\otimes b$ is absolute if and only if their sign functions coincide. In particular a sum of nonzero vectors from two different blocks cannot belong to $\mathcal S$.
+\end{theorem}
+\begin{proof}
+For every $\sigma$, let $b_\sigma(a)$ be the rational de Rham conjugate of $a$. For each $\ell$, the corresponding finite-adic conjugate is $\epsilon_\ell(\sigma;a)b_\sigma(a)$. These maps are additive and rationally homogeneous wherever the indicated rational conjugates exist, since the comparisons are linear and the de Rham transport fixes rational scalars. If the signs of $a$ and $b$ coincide, the same relation holds for every rational linear combination; its square then has common rational Hodge conjugate, and the sign function stays the same unless the combination vanishes. This proves the subspace assertion. For the external product, the de Rham rational conjugate is $b_\sigma(a)\otimes b_\sigma(b)$ and the finite-adic one differs by the product of their two signs. The tensor is nonzero, so equality for every realization is equivalent to agreement of the two sign functions.
+
+Using the transported polarization $q^\sigma$ defined from the conjugate ample bundle, in both realizations the value of the transported pairing is the same rational number $q(a,b)$. Hence
+\[
+ q(a,b)=\epsilon_\ell(\sigma;a)\epsilon_\ell(\sigma;b)q(a,b).
+\]
+If the signs differ somewhere, $q(a,b)=0$. Since $q$ is positive definite on $H$, the distinct subspaces are in direct sum and there are at most $\dim H$ nonzero ones. The assertion about the trivial sign follows from Theorem~\ref{sign}. If $a$ and $b$ belong to distinct blocks, $q(a+b,a)=q(a,a)>0$ and $q(a+b,b)=q(b,b)>0$; membership of $a+b$ in $\mathcal S$ would force its signs to agree with both, a contradiction.
+\end{proof}
+
+\begin{corollary}\label{shift}
+Let $h\in H$ be a nonzero absolute Hodge class.
+\begin{enumerate}
+\item If $a\in\mathcal S$ and $q(a,h)\ne0$, then $a$ is absolute.
+\item For arbitrary $a\in H$, choose any rational $t$ with $q(a+t h,h)\ne0$. The class $a$ is absolute if and only if the single shifted square $(a+t h)^{\otimes2}$ is absolute.
+\item If $a^{\otimes2}$ and $(a+h)^{\otimes2}$ are absolute, then $a$ is absolute, without any nonorthogonality assumption.
+\item If $\mathcal S$ is Zariski dense in $H$ viewed as an affine rational vector space, then $\mathcal S=H$ and all of $H$ is absolute. In particular the universal statement that every rational Hodge class has absolute square is equivalent to Deligne's full conjecture.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(1) follows from Theorem~\ref{blocks}, or directly by contracting $a\otimes a$ with $q(-,h)$ in one factor and dividing by the nonzero rational number $q(a,h)$. The contraction is absolute by Principle A. For (2), such a $t$ exists since $q(h,h)>0$, and (1) applied to $a+t h$ suffices. Conversely, sums and tensor products of absolute classes are absolute. For (3), subtraction of $a\otimes a$ and $h\otimes h$ from $(a+h)^{\otimes2}$ yields the absolute tensor $a\otimes h+h\otimes a$. Contraction with $q(-,h)$ gives $q(h,h)a+q(a,h)h$, and division and subtraction give $a$. For (4), a finite union of proper linear subspaces cannot be Zariski dense in an affine space. There is always a nonzero absolute class $h$, for example the $p$-th power of an ample class for $0\le p\le\dim X$ (on a nonempty variety of the indicated dimension). Thus if a block is the whole space it must have trivial signs. The universal equivalence also follows directly from (2) or (3).
+\end{proof}
+
+These statements do not prove the square hypothesis. In particular merely finding a spanning set of square-absolute classes need not force the whole space into one block. Theorem~\ref{blocks} gives a uniform version of finite descent for the entire square-absolute locus on a fixed $X$: choose a rational basis in each of the finitely many blocks and apply Theorem~\ref{finite} to these finitely many vectors, taking a common compositum of the resulting finite fields over an initial finitely generated field of definition. The realization tuple of every vector in their span is then fixed over that field. This is uniform over vectors and coefficient primes, but not over different varieties.
+
+In Tannakian terms the absolute orthogonal projector defines an invertible weight-zero motive in the category of absolute Hodge motives. Its tensor square is the unit. Proving that every such order-two object over $\C$ is the unit would eliminate the isolated-line signs. Theorem~\ref{blocks} is the explicit comparison formulation of the corresponding character-space decomposition; it requires no novelty claim for that elementary structure. Connectedness of the relevant motivic Galois group over an algebraically closed field would imply this torsion assertion, but cannot be assumed in general; see \cite[Proposition 8.22]{DM}. The Artin-motive problem for rank-one objects is precisely relevant here.
+
+\section{Relation to prior work and the remaining geometric step}
+Deligne's Theorem 2.11 proves the full statement for abelian varieties, and his Principles A and B establish the tensor and deformation mechanisms used in the field \cite{Deligne}. Andr\'e's motivated cycles \cite{Andre} give a geometric way to supply compatible tensors, with important cases beyond direct abelian-variety cohomology. There is no general theorem that all Hodge classes are motivated. Voisin \cite{Voisin} gives rank-one criteria for weak absoluteness and reductions to number fields. Urbanik \cite[Definition 1.1, Theorem 1.3 and Corollary 1.4]{Urbanik} explicitly distinguishes separate rationality from the stronger canonical compatibility required here. In the situation of Urbanik's Corollary 1.4 the relevant normalizer acts by signs; its pointwise action on the square is trivial, so the corresponding canonical-conjugate criterion in his Theorem 4.2(ii) also supplies the square in that situation. Thus we do not claim novelty for these separate-rationality or square conclusions there, or for the use of the fixed-part theorem. The descent of the absolute square itself is already Deligne's Proposition 2.9; only the additional simultaneous descent of the possibly nonabsolute roots needs the argument in Section 3.
+
+The arithmetic comparison is also closely related to Kisin--Wortmann \cite[Theorems 1.3 and 3.1]{KW}, who establish Artin-motive results in a category with extra comparison and compatibility conditions. Theorem 1.3 constructs an Artin motive after forgetting realizations in its stated category; their remarks explicitly leave the stronger identification open. Theorem 3.1 is in their comparison-enhanced category over $\Q$, not the category of absolute Hodge motives with Betti comparison at every embedding. For the latter category, the recent preprint of Kahn--Otsubo \cite[Remark 2.26(i), Proposition 3.12 and Theorem 3.18]{KO} still treats the assertion that every invertible motive is of abelian type as conjectural. Its results give strict compatibility for the algebraic and rank-one abelian cases, not for arbitrary absolute projectors. Commelin \cite{Commelin} proves quasi-compatibility for abelian motives, a notion weaker than equality of the actual Frobenius signs used here. The present finite-obstruction calculation does not require selected-line Frobenius compatibility, and the comparison criterion explicitly introduces it as an extra assumption. These are complementary restricted statements; we have not established bibliographic priority for them.
+
+For a single square-absolute class the exact remaining problem is triviality of its comparison signs under every embedding. For the unrestricted prize problem it would be incorrect to regard the universal square assertion and subsequent sign elimination as two independent conjectural steps: Corollary~\ref{shift} shows that proving the universal square assertion already proves the whole conjecture. The unresolved geometric input is the construction of compatible projectors for arbitrary Hodge lines, including shifted lines that have a nonzero pairing with a known algebraic class. Neither a Hodge-theoretic idempotent nor a compatible ambient cohomology system supplies this. For isolated square-absolute lines, a more targeted problem is to derive actual Frobenius traces of the selected line without assuming an algebraic projector, and to control comparison at embeddings moving the field of definition. The square comparison hypothesis of Section 5 is not guaranteed by Deligne's definition. The specialization in Proposition~\ref{special} supplies no absolute seed at the number-field fibre. An alternative sufficient input there is the Tate conjecture for its cohomology at one prime after the finite extension of Theorem~\ref{finite}: the invariant vector would be in the span of cycle classes, and faithful extension of rational Betti scalars would give a rational algebraic class (compare Deligne's argument in \cite[\S7]{Deligne}). None of these general inputs is proved here.
+
+A current literature check includes Lin's distinct conjectures \cite[\S5.4]{Lin} and Kahn--Otsubo's rank-one results \cite{KO}. A claimed limited-setting approach in Luo's preprint \cite[\S6]{Luo} invokes a general implication from absolute Hodge to motivated or algebraic cycles which is not an established theorem; it is not a source of the missing implication in this note. No general solution or geometric sign-disagreement example was verified. This is not an exhaustive priority search.
+
+\paragraph{Provenance and disclosure.} This private note was developed and written with substantial assistance from OpenAI ChatGPT. The revised note includes an internal skeptical proof audit and further deductions; no independent human or external-agent review was performed. The original note is superseded by this version. The contacts above are the only contact byline. No prize submission, external posting, or assertion of priority or a complete solution is made.
+
+\begin{thebibliography}{99}
+\bibitem{Deligne} P. Deligne (notes by J. S. Milne), Hodge cycles on abelian varieties, in \emph{Hodge Cycles, Motives, and Shimura Varieties}, LNM 900, Springer, 1982, 9--100. Revised text: \url{https://jmilne.org/math/Documents/Deligne82.pdf}.
+\bibitem{Voisin} C. Voisin, Hodge loci and absolute Hodge classes, \emph{Compos. Math.} 143 (2007), 945--958. \href{https://doi.org/10.1112/S0010437X07002837}{doi:10.1112/S0010437X07002837}; \href{https://arxiv.org/abs/math/0605766}{arXiv:math/0605766}.
+\bibitem{Urbanik} D. Urbanik, Absolute Hodge and $\ell$-adic monodromy, \emph{Compos. Math.} 158 (2022), 568--584. \href{https://doi.org/10.1112/S0010437X2200745X}{doi:10.1112/S0010437X2200745X}; \href{https://arxiv.org/abs/2011.10703}{arXiv:2011.10703}.
+\bibitem{Andre} Y. Andr\'e, Pour une th\'eorie inconditionnelle des motifs, \emph{Publ. Math. IH\'ES} 83 (1996), 5--49. \url{https://www.numdam.org/item/PMIHES_1996__83__5_0/}.
+\bibitem{Tsuji} T. Tsuji, $p$-adic \'etale cohomology and crystalline cohomology in the semi-stable reduction case, \emph{Invent. Math.} 137 (1999), 233--411. \href{https://doi.org/10.1007/s002220050330}{doi:10.1007/s002220050330}.
+\bibitem{SGA1} A. Grothendieck et al., \emph{Rev\^etements \'etales et groupe fondamental (SGA 1)}, LNM 224, Springer, 1971, Expos\'es IX--XII.
+\bibitem{KW} M. Kisin and S. Wortmann, A note on Artin motives, \emph{Math. Res. Lett.} 10 (2003), 375--389. \href{https://doi.org/10.4310/MRL.2003.v10.n3.a7}{doi:10.4310/MRL.2003.v10.n3.a7}.
+\bibitem{Commelin} J. M. Commelin, On compatibility of the $\ell$-adic realisations of an abelian motive, \emph{Ann. Inst. Fourier} 69 (2019), 2089--2120. \href{https://doi.org/10.5802/aif.3290}{doi:10.5802/aif.3290}.
+\bibitem{CS} F. Charles and C. Schnell, Notes on absolute Hodge classes, in \emph{Hodge Theory}, Math. Notes 49, Princeton University Press, 2014, 469--530. \href{https://doi.org/10.1515/9781400851478.469}{doi:10.1515/9781400851478.469}; \url{https://www.imo.universite-paris-saclay.fr/~francois.charles/AH.pdf}.
+\bibitem{DM} P. Deligne and J. S. Milne, Tannakian categories, in \emph{Hodge Cycles, Motives, and Shimura Varieties}, LNM 900, Springer, 1982, 101--228. See also Milne's revised exposition of absolute Hodge motives, \url{https://www.jmilne.org/math/Documents/Deligne82_2003.pdf}, \S8.
+\bibitem{KM} N. M. Katz and W. Messing, Some consequences of the Riemann hypothesis for varieties over finite fields, \emph{Invent. Math.} 23 (1974), 73--77. \href{https://doi.org/10.1007/BF01405203}{doi:10.1007/BF01405203}.
+\bibitem{Lin} A. Lin, Finiteness of heights in isogeny classes of motives with semistable reduction, preprint, \href{https://arxiv.org/abs/2510.10403}{arXiv:2510.10403}, \S5.4 (version consulted 12 December 2026).
+\bibitem{KO} B. Kahn and N. Otsubo, Periods and CM motives of abelian type, preprint, \href{https://arxiv.org/abs/2611.13723v1}{arXiv:2611.13723v1}, 10 November 2026.
+\bibitem{Luo} J. Luo, On the log Hodge theory of toroidal varieties and a partial proof of the absolute Hodge conjecture, preprint, \href{https://arxiv.org/abs/2509.07672}{arXiv:2509.07672}, \S6 (version consulted 12 December 2026).
+\bibitem{MathDB} MathDB, Deligne's absolute Hodge conjecture, problem 370916. \url{https://mathdb.com/p/370916/deligne-s-absolute-hodge-conjecture}.
+\bibitem{Prize} Justin Sun Prize, MathDB pilot register, JSP-001047. \url{https://github.com/TheJustinSunPrize/awards/blob/main/problems/mathdb-pilot.md}.
+\end{thebibliography}
+\end{document}
