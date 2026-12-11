@@ -2,9 +2,9 @@
 
 ## One-dimensional fixed parts in geometric families
 
-[Read the paper (PDF, 10 pages)](absolute-hodge-geometric-fixed-parts.pdf) · [LaTeX source](absolute-hodge-geometric-fixed-parts.tex)
+[Read the paper (PDF, 17 pages)](absolute-hodge-geometric-fixed-parts.pdf) · [LaTeX source](absolute-hodge-geometric-fixed-parts.tex)
 
-The paper studies the rational and finite-adic comparison maps on fixed parts of geometric monodromy. Under its family and field hypotheses it treats one-dimensional fixed parts and rank-one jumps.
+The paper studies the rational and finite-adic comparison maps on fixed parts of geometric monodromy. It treats one-dimensional fixed parts and rank-one jumps. The extension studies determinant descent over finitely generated fields, with explicit restrictions on constants and on the geometric summands.
 
 ## First working paper
 
