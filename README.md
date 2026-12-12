@@ -2,9 +2,9 @@
 
 ## One-dimensional fixed parts in geometric families
 
-[Read the paper (PDF, 61 pages)](absolute-hodge-geometric-fixed-parts.pdf) · [LaTeX source](absolute-hodge-geometric-fixed-parts.tex)
+[Read the paper (PDF, 80 pages)](absolute-hodge-geometric-fixed-parts.pdf) · [LaTeX source](absolute-hodge-geometric-fixed-parts.tex)
 
-The paper studies comparison on geometric fixed parts. For specified quadratic degenerations it uses a double cover of the singular locus to treat the nontrivial inertia character. General invariant classes and the existence of these degenerations remain open.
+The paper studies fixed parts and linked degenerations. It shows how much additional information curve models of a fixed flat closure can supply, including when a primitive class remains undetected. A general construction detecting arbitrary Hodge classes remains open.
 
 ## First working paper
 
