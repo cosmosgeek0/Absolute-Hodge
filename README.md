@@ -2,9 +2,9 @@
 
 ## One-dimensional fixed parts in geometric families
 
-[Read the paper (PDF, 53 pages)](absolute-hodge-geometric-fixed-parts.pdf) · [LaTeX source](absolute-hodge-geometric-fixed-parts.tex)
+[Read the paper (PDF, 61 pages)](absolute-hodge-geometric-fixed-parts.pdf) · [LaTeX source](absolute-hodge-geometric-fixed-parts.tex)
 
-The paper studies arithmetic comparison on geometric fixed parts, including a descent argument for specified level-one Lefschetz pencils. A tensor criterion treats multiplicities under explicit hypotheses. The required tensors are not known in general.
+The paper studies comparison on geometric fixed parts. For specified quadratic degenerations it uses a double cover of the singular locus to treat the nontrivial inertia character. General invariant classes and the existence of these degenerations remain open.
 
 ## First working paper
 
